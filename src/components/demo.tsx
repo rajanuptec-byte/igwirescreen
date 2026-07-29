@@ -45,10 +45,10 @@ export default function Default() {
       {/* Floating Animated Navigation Menu */}
       <AnimatedNavFramer />
 
-      {/* Hero Header Section */}
-      <div className="flex flex-col items-center justify-center px-6 pt-28 pb-2 text-center max-w-5xl mx-auto">
+      {/* Hero Header Section with Increased Top Spacing Below Header */}
+      <div className="flex flex-col items-center justify-center px-6 pt-36 sm:pt-44 pb-4 text-center max-w-5xl mx-auto">
         {/* Sub-badge */}
-        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
+        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
           <ShieldCheck className="h-4 w-4 text-[#95AFBF]" />
           <span>MANUFACTURER • SUPPLIER • CUSTOM FABRICATOR</span>
         </span>
