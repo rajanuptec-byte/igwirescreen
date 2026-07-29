@@ -51,7 +51,7 @@ const stats = [
     label: "Countries",
   },
   {
-    icon: ShieldCheck,
+    iconSrc: "/images/quality.svg",
     number: "100%",
     label: "Quality Focus",
   },
@@ -122,10 +122,9 @@ export default function AboutSection1() {
           </p>
         </div>
 
-        {/* INLINE STATS ROW - TRANSPARENT ICONS (NO ICON BACKGROUND COLOR) */}
+        {/* INLINE STATS ROW - TRANSPARENT CUSTOM SVG ICONS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 max-w-5xl mx-auto">
           {stats.map((st, idx) => {
-            const StatIcon = st.icon;
             return (
               <TimelineContent
                 key={st.label}
@@ -135,15 +134,11 @@ export default function AboutSection1() {
                 className="flex flex-col items-center text-center p-2 group"
               >
                 <div className="mb-3 flex items-center justify-center text-[#033159]">
-                  {st.iconSrc ? (
-                    <img
-                      src={st.iconSrc}
-                      alt={st.label}
-                      className="h-12 w-12 object-contain"
-                    />
-                  ) : StatIcon ? (
-                    <StatIcon className="h-10 w-10 text-[#033159]" />
-                  ) : null}
+                  <img
+                    src={st.iconSrc}
+                    alt={st.label}
+                    className="h-12 w-12 object-contain"
+                  />
                 </div>
                 <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
                   {st.number}
@@ -156,7 +151,7 @@ export default function AboutSection1() {
           })}
         </div>
 
-        {/* INLINE FEATURES ROW - TRANSPARENT ICONS */}
+        {/* INLINE FEATURES ROW */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-5xl mx-auto">
           {features.map((feat, idx) => {
             const IconComponent = feat.icon;
