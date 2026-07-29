@@ -6,10 +6,12 @@ import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { name: "Products", href: "#products" },
-  { name: "About", href: "#about" },
-  { name: "Applications", href: "#applications" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "#home" },
+  { name: "Company Profile", href: "#about" },
+  { name: "Our Products", href: "#products" },
+  { name: "Mesh By Application", href: "#applications" },
+  { name: "Wire Mesh Calculator", href: "#calculator" },
+  { name: "Contact Us", href: "#contact" },
 ];
 
 const EXPAND_SCROLL_THRESHOLD = 80;
@@ -100,7 +102,7 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -109,7 +111,7 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/30 bg-[#033159]/85 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-12 px-2",
+          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/30 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-12 px-2",
           !isExpanded && "cursor-pointer justify-center"
         )}
       >
@@ -126,7 +128,7 @@ export function AnimatedNavFramer() {
 
         <motion.div
           className={cn(
-            "flex items-center gap-1 sm:gap-4 pr-3",
+            "flex items-center gap-1 sm:gap-3 pr-3 overflow-x-auto no-scrollbar",
             !isExpanded && "pointer-events-none"
           )}
         >
@@ -136,7 +138,7 @@ export function AnimatedNavFramer() {
               href={item.href}
               variants={itemVariants}
               onClick={(e) => e.stopPropagation()}
-              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 py-1"
+              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 py-1 whitespace-nowrap"
             >
               {item.name}
             </motion.a>
