@@ -1,6 +1,7 @@
 import KineticGrid from "@/components/ui/kinetic-grid";
 import { CircularGallery, type GalleryItem } from "@/components/ui/circular-gallery-2";
-import { ArrowRight, PhoneCall, ShieldCheck, Factory, Search } from "lucide-react";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
+import { ArrowRight, ShieldCheck, Search } from "lucide-react";
 
 // Local wire mesh product images to prevent WebGL cross-origin (CORS) image blocking
 const wireMeshProducts: GalleryItem[] = [
@@ -41,40 +42,11 @@ const wireMeshProducts: GalleryItem[] = [
 export default function Default() {
   return (
     <KineticGrid globalColor="default">
-      {/* Top Navbar */}
-      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-5 md:px-12">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#033159] border border-[#95AFBF]/30 text-[#F2F2F2] shadow-lg">
-            <Factory className="h-5 w-5 text-[#95AFBF]" />
-          </div>
-          <div>
-            <span className="block text-base font-bold tracking-tight text-[#F2F2F2]">
-              Indo German
-            </span>
-            <span className="block text-[10px] font-semibold tracking-wider text-[#95AFBF] uppercase">
-              Wire Screen Co.
-            </span>
-          </div>
-        </div>
-
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#95AFBF]">
-          <a href="#products" className="hover:text-[#F2F2F2] transition-colors">Products</a>
-          <a href="#about" className="hover:text-[#F2F2F2] transition-colors">About Us</a>
-          <a href="#applications" className="hover:text-[#F2F2F2] transition-colors">Applications</a>
-          <a href="#contact" className="hover:text-[#F2F2F2] transition-colors">Contact</a>
-        </div>
-
-        <a
-          href="tel:+919876543210"
-          className="flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/50 px-4 py-2 text-xs font-semibold text-[#F2F2F2] backdrop-blur-md hover:bg-[#073A59] transition-all"
-        >
-          <PhoneCall className="h-3.5 w-3.5 text-[#95AFBF]" />
-          <span>Contact Sales</span>
-        </a>
-      </header>
+      {/* Floating Animated Navigation Menu */}
+      <AnimatedNavFramer />
 
       {/* Hero Header Section */}
-      <div className="flex flex-col items-center justify-center px-6 pt-24 pb-2 text-center max-w-5xl mx-auto">
+      <div className="flex flex-col items-center justify-center px-6 pt-28 pb-2 text-center max-w-5xl mx-auto">
         {/* Sub-badge */}
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
           <ShieldCheck className="h-4 w-4 text-[#95AFBF]" />
