@@ -41,25 +41,21 @@ const stats = [
     icon: Calendar,
     number: "1996",
     label: "Established",
-    detail: "Built on trust since 1996 in Mumbai, India",
   },
   {
     icon: Users,
     number: "5000+",
     label: "Happy Clients",
-    detail: "Serving industries across the globe",
   },
   {
     icon: Globe,
     number: "50+",
     label: "Countries",
-    detail: "Global presence with reliable export supply",
   },
   {
     icon: ShieldCheck,
     number: "100%",
     label: "Quality Focus",
-    detail: "Tested. Verified. Delivered with care.",
   },
 ];
 
@@ -128,7 +124,7 @@ export default function AboutSection1() {
           </p>
         </div>
 
-        {/* INLINE STATS ROW - NO CARD BACKGROUND / NO BORDER / NO SHADOW (MATCHES REFERENCE SCREENSHOT) */}
+        {/* INLINE STATS ROW - MINIMAL ICON + BIG NUMBER + LABEL */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 max-w-5xl mx-auto">
           {stats.map((st, idx) => {
             const StatIcon = st.icon;
@@ -146,18 +142,15 @@ export default function AboutSection1() {
                 <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
                   {st.number}
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[#033159] mb-1 uppercase tracking-wider">
+                <div className="text-xs sm:text-sm font-bold text-[#033159] uppercase tracking-wider">
                   {st.label}
                 </div>
-                <p className="text-xs text-[#64748B] font-normal leading-relaxed max-w-[200px]">
-                  {st.detail}
-                </p>
               </TimelineContent>
             );
           })}
         </div>
 
-        {/* INLINE FEATURES ROW - SEAMLESS MINIMAL DESIGN */}
+        {/* INLINE FEATURES ROW */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-5xl mx-auto">
           {features.map((feat, idx) => {
             const IconComponent = feat.icon;
