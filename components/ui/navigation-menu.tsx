@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Factory, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -109,20 +109,19 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/30 bg-[#033159]/80 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-12 px-2",
+          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/30 bg-[#033159]/85 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-12 px-2",
           !isExpanded && "cursor-pointer justify-center"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex items-center font-bold pl-3 pr-2 text-sm text-[#F2F2F2]"
+          className="flex-shrink-0 flex items-center font-bold pl-3 pr-2"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#073A59] border border-[#95AFBF]/40 text-[#95AFBF] mr-2">
-            <Factory className="h-4 w-4 text-[#95AFBF]" />
-          </div>
-          <span className="tracking-tight text-[#F2F2F2] font-semibold text-xs sm:text-sm">
-            Indo German
-          </span>
+          <img
+            src="/images/logo.jpg"
+            alt="Indo German Wire Screen Co."
+            className="h-8 w-auto object-contain rounded-md bg-white/95 p-0.5 border border-[#95AFBF]/30"
+          />
         </motion.div>
 
         <motion.div
@@ -137,7 +136,7 @@ export function AnimatedNavFramer() {
               href={item.href}
               variants={itemVariants}
               onClick={(e) => e.stopPropagation()}
-              className="text-xs sm:text-sm font-medium text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 py-1"
+              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 py-1"
             >
               {item.name}
             </motion.a>
