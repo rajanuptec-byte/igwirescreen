@@ -4,8 +4,6 @@ import { VerticalCutReveal } from "@/src/components/ui/vertical-cut-reveal";
 import {
   ShieldCheck,
   Calendar,
-  Users,
-  Globe,
   Award,
   Wrench,
   Layers,
@@ -38,17 +36,17 @@ const features = [
 
 const stats = [
   {
-    icon: Calendar,
+    iconSrc: "/images/experience.svg",
     number: "1996",
     label: "Established",
   },
   {
-    icon: Users,
+    iconSrc: "/images/clients.svg",
     number: "5000+",
     label: "Happy Clients",
   },
   {
-    icon: Globe,
+    iconSrc: "/images/country.svg",
     number: "50+",
     label: "Countries",
   },
@@ -124,7 +122,7 @@ export default function AboutSection1() {
           </p>
         </div>
 
-        {/* INLINE STATS ROW - MINIMAL ICON + BIG NUMBER + LABEL */}
+        {/* INLINE STATS ROW WITH CUSTOM UPLOADED SVGs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 max-w-5xl mx-auto">
           {stats.map((st, idx) => {
             const StatIcon = st.icon;
@@ -137,7 +135,15 @@ export default function AboutSection1() {
                 className="flex flex-col items-center text-center p-2 group"
               >
                 <div className="p-3.5 rounded-2xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors mb-3">
-                  <StatIcon className="h-7 w-7" />
+                  {st.iconSrc ? (
+                    <img
+                      src={st.iconSrc}
+                      alt={st.label}
+                      className="h-8 w-8 object-contain transition-all group-hover:brightness-0 group-hover:invert"
+                    />
+                  ) : StatIcon ? (
+                    <StatIcon className="h-8 w-8" />
+                  ) : null}
                 </div>
                 <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
                   {st.number}
