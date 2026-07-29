@@ -104,7 +104,7 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className={cn("fixed top-0 left-0 right-0 z-50 w-full flex", !isExpanded && "justify-center pt-6")}>
+    <div className={cn("fixed top-0 left-0 right-0 z-50 w-full flex", !isExpanded && "justify-center pt-[15px]")}>
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -113,8 +113,8 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden border-b border-[#95AFBF]/25 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-lg h-16 px-4 sm:px-12",
-          !isExpanded ? "cursor-pointer justify-center h-14 border rounded-full px-2" : "justify-between"
+          "flex items-center overflow-hidden border-b border-[#95AFBF]/25 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-lg p-[15px]",
+          !isExpanded ? "cursor-pointer justify-center border rounded-full p-[15px]" : "justify-between"
         )}
       >
         <motion.div
