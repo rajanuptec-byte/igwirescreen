@@ -122,7 +122,7 @@ export default function AboutSection1() {
           </p>
         </div>
 
-        {/* INLINE STATS ROW WITH CUSTOM UPLOADED SVGs */}
+        {/* INLINE STATS ROW - TRANSPARENT ICONS (NO ICON BACKGROUND COLOR) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 max-w-5xl mx-auto">
           {stats.map((st, idx) => {
             const StatIcon = st.icon;
@@ -134,15 +134,15 @@ export default function AboutSection1() {
                 timelineRef={heroRef}
                 className="flex flex-col items-center text-center p-2 group"
               >
-                <div className="p-3.5 rounded-2xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors mb-3">
+                <div className="mb-3 flex items-center justify-center text-[#033159]">
                   {st.iconSrc ? (
                     <img
                       src={st.iconSrc}
                       alt={st.label}
-                      className="h-8 w-8 object-contain transition-all group-hover:brightness-0 group-hover:invert"
+                      className="h-12 w-12 object-contain"
                     />
                   ) : StatIcon ? (
-                    <StatIcon className="h-8 w-8" />
+                    <StatIcon className="h-10 w-10 text-[#033159]" />
                   ) : null}
                 </div>
                 <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
@@ -156,7 +156,7 @@ export default function AboutSection1() {
           })}
         </div>
 
-        {/* INLINE FEATURES ROW */}
+        {/* INLINE FEATURES ROW - TRANSPARENT ICONS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-5xl mx-auto">
           {features.map((feat, idx) => {
             const IconComponent = feat.icon;
@@ -168,8 +168,8 @@ export default function AboutSection1() {
                 timelineRef={heroRef}
                 className="flex flex-col items-center text-center p-3 group"
               >
-                <div className="p-3 rounded-xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors mb-3">
-                  <IconComponent className="h-6 w-6" />
+                <div className="mb-3 flex items-center justify-center text-[#033159]">
+                  <IconComponent className="h-8 w-8 text-[#033159]" />
                 </div>
                 <h4 className="text-sm font-bold text-[#090C40] mb-1.5 group-hover:text-[#033159] transition-colors">
                   {feat.title}
