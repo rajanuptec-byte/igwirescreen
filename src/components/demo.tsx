@@ -2,30 +2,39 @@ import KineticGrid from "@/src/components/ui/kinetic-grid";
 import { CircularGallery, type GalleryItem } from "@/src/components/ui/circular-gallery-2";
 import { ArrowRight, PhoneCall, ShieldCheck, Factory, Search } from "lucide-react";
 
-const customProducts: GalleryItem[] = [
+// Real product items extracted from https://igwirescreen.com/new-home/ (Types of Wire Mesh We Manufacture)
+const wireMeshProducts: GalleryItem[] = [
   {
-    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=800&q=80",
-    text: "Special Alloy Mesh",
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/Woven-wire-mesh-1.jpg",
+    text: "Woven Wire Mesh",
   },
   {
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=80",
-    text: "Test Sieves ASTM",
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/stainless-steel-wire-mesh.jpg",
+    text: "SS Wire Mesh",
   },
   {
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
-    text: "Conveyor Mesh Belts",
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/welded-wire-mesh.jpg",
+    text: "Welded Wire Mesh",
   },
   {
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
-    text: "Filter Discs & Packs",
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/fine-wire-mesh.jpg",
+    text: "Fine & Micron Mesh",
   },
   {
-    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&q=80",
-    text: "Expanded Metals",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80",
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/crimped-wire-mesh.jpg",
     text: "Crimped Wire Mesh",
+  },
+  {
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/circular-wire-mesh.jpg",
+    text: "Circular Wire Mesh",
+  },
+  {
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/brass-wire-mesh.jpg",
+    text: "Brass Wire Mesh",
+  },
+  {
+    image: "https://igwirescreen.com/wp-content/uploads/2022/09/hexagonal-wire-mesh.jpg",
+    text: "Hexagonal Wire Mesh",
   },
 ];
 
@@ -109,11 +118,11 @@ export default function Default() {
         </div>
       </div>
 
-      {/* Second CircularGallery Instance (Kept As Is) */}
-      <section id="products-secondary" className="relative pt-0 pb-8 w-full z-10">
+      {/* CircularGallery displaying real Wire Mesh Products from igwirescreen.com */}
+      <section id="products" className="relative pt-0 pb-8 w-full z-10">
         <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
           <CircularGallery
-            items={customProducts}
+            items={wireMeshProducts}
             bend={-3}
             borderRadius={0.05}
             scrollEase={0.03}
