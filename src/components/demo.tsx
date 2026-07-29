@@ -109,9 +109,9 @@ export default function Default() {
         </div>
       </div>
 
-      {/* Product Showcase Section using Circular Gallery */}
-      <section id="products" className="relative py-8 px-6 max-w-7xl mx-auto text-center z-10">
-        <div className="relative h-[550px] w-full rounded-2xl border border-[#95AFBF]/20 bg-[#033159]/20 backdrop-blur-sm overflow-hidden shadow-2xl">
+      {/* Full-width Product Showcase Section using Circular Gallery */}
+      <section id="products" className="relative py-12 w-full z-10">
+        <div className="relative h-[600px] w-full overflow-hidden">
           <CircularGallery
             items={productItems}
             bend={3}
