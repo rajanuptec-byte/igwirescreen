@@ -21,7 +21,7 @@ const containerVariants = {
     y: 0,
     opacity: 1,
     width: "100%",
-    borderRadius: "0px",
+    borderRadius: "9999px",
     transition: {
       y: { type: "spring", damping: 18, stiffness: 250 },
       opacity: { duration: 0.3 },
@@ -104,7 +104,7 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className={cn("fixed top-0 left-0 right-0 z-50 w-full flex", !isExpanded && "justify-center pt-[15px]")}>
+    <div className="fixed top-6 left-0 right-0 z-50 w-full flex justify-center px-4 sm:px-8 md:px-12 pointer-events-none">
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -113,13 +113,13 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden border-b border-[#95AFBF]/25 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-lg p-[15px]",
-          !isExpanded ? "cursor-pointer justify-center border rounded-full p-[15px]" : "justify-between"
+          "pointer-events-auto flex items-center overflow-hidden border border-[#95AFBF]/35 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-md p-[15px] max-w-6xl w-full",
+          !isExpanded ? "cursor-pointer justify-center border rounded-full p-[15px]" : "justify-between rounded-full"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex items-center font-bold"
+          className="flex-shrink-0 flex items-center font-bold pl-2"
         >
           <img
             src="/images/logo.jpg"
@@ -130,7 +130,7 @@ export function AnimatedNavFramer() {
 
         <motion.div
           className={cn(
-            "flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar",
+            "flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar pr-2",
             !isExpanded && "pointer-events-none"
           )}
         >
