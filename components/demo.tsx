@@ -65,9 +65,9 @@ export default function Default() {
       </header>
 
       {/* Hero Header Section */}
-      <div className="flex min-h-screen flex-col items-center justify-center px-6 pt-28 pb-12 text-center max-w-5xl mx-auto">
+      <div className="flex flex-col items-center justify-center px-6 pt-24 pb-2 text-center max-w-5xl mx-auto">
         {/* Sub-badge */}
-        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
+        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
           <ShieldCheck className="h-4 w-4 text-[#95AFBF]" />
           <span>MANUFACTURER • SUPPLIER • CUSTOM FABRICATOR</span>
         </span>
@@ -81,17 +81,17 @@ export default function Default() {
         </h1>
 
         {/* Location Tagline */}
-        <p className="mt-4 text-sm font-semibold tracking-wider text-[#95AFBF]/90 uppercase">
+        <p className="mt-3 text-sm font-semibold tracking-wider text-[#95AFBF]/90 uppercase">
           Manufacturer & Supplier in Mumbai, India
         </p>
 
         {/* Detailed Paragraph */}
-        <p className="mt-6 max-w-2xl text-base text-[#95AFBF] leading-relaxed font-normal">
+        <p className="mt-4 max-w-2xl text-base text-[#95AFBF] leading-relaxed font-normal">
           Indo German Wire Screen Co. manufactures stainless steel and special-alloy wire mesh, industrial sieves, vibrating screens, perforated sheets and custom mesh products for diverse industrial applications.
         </p>
 
         {/* Call to Action Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
           <a
             href="#products"
             className="flex items-center gap-2 rounded-xl bg-[#95AFBF] px-6 py-3.5 text-sm font-semibold text-[#090C40] hover:bg-[#F2F2F2] shadow-xl hover:shadow-[#95AFBF]/20 transition-all transform hover:-translate-y-0.5"
@@ -109,9 +109,9 @@ export default function Default() {
         </div>
       </div>
 
-      {/* Full-width Product Showcase Section using Circular Gallery */}
-      <section id="products" className="relative py-12 w-full z-10">
-        <div className="relative h-[600px] w-full overflow-hidden">
+      {/* Full-width Product Showcase Section with Minimal Vertical Spacing */}
+      <section id="products" className="relative pt-0 pb-6 w-full z-10">
+        <div className="relative h-[480px] sm:h-[560px] w-full overflow-hidden">
           <CircularGallery
             items={productItems}
             bend={3}
