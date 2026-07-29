@@ -85,17 +85,26 @@ function createTextTexture(
 ) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d")!;
-  context.font = font;
+  const fontSize = 48;
+  const fontStyle = `bold ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  context.font = fontStyle;
   const metrics = context.measureText(text);
-  const textWidth = Math.ceil(metrics.width);
-  const textHeight = Math.ceil(parseInt(font, 10) * 1.2);
-  canvas.width = textWidth + 20;
-  canvas.height = textHeight + 20;
-  context.font = font;
-  context.fillStyle = color;
+  const textWidth = Math.ceil(metrics.width) + 60;
+  const textHeight = Math.ceil(fontSize * 1.5) + 20;
+  canvas.width = textWidth;
+  canvas.height = textHeight;
+
+  context.font = fontStyle;
+  context.fillStyle = color || "#F2F2F2";
   context.textBaseline = "middle";
   context.textAlign = "center";
   context.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle shadow for crisp legibility over kinetic grid background
+  context.shadowColor = "rgba(9, 12, 64, 0.9)";
+  context.shadowBlur = 10;
+  context.shadowOffsetY = 3;
+
   context.fillText(text, canvas.width / 2, canvas.height / 2);
   const texture = new Texture(gl, { generateMipmaps: false });
   texture.image = canvas;
@@ -165,7 +174,7 @@ class Title {
         varying vec2 vUv;
         void main() {
           vec4 color = texture2D(tMap, vUv);
-          if (color.a < 0.1) discard;
+          if (color.a < 0.05) discard;
           gl_FragColor = color;
         }
       `,
@@ -174,10 +183,10 @@ class Title {
     });
     this.mesh = new Mesh(this.gl, { geometry, program });
     const aspect = width / height;
-    const textHeight = this.plane.scale.y * 0.15;
+    const textHeight = this.plane.scale.y * 0.18;
     const textWidth = textHeight * aspect;
     this.mesh.scale.set(textWidth, textHeight, 1);
-    this.mesh.position.y = -this.plane.scale.y * 0.5 - textHeight * 0.5 - 0.05;
+    this.mesh.position.y = -this.plane.scale.y * 0.5 - textHeight * 0.55 - 0.08;
     this.mesh.setParent(this.plane);
   }
 }
@@ -535,9 +544,9 @@ class App {
     font: string,
   ) {
     const defaultItems: GalleryItem[] = [
-      { image: `https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=80`, text: "Wire Mesh" },
-      { image: `https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80`, text: "Sifter Sieves" },
-      { image: `https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80`, text: "Vibrating Screens" },
+      { image: `/images/products/woven-wire-mesh.jpg`, text: "Woven Wire Mesh" },
+      { image: `/images/products/ss-wire-mesh.jpg`, text: "SS Wire Mesh" },
+      { image: `/images/products/welded-wire-mesh.jpg`, text: "Welded Wire Mesh" },
     ];
 
     const galleryItems = items && items.length > 0 ? items : defaultItems;
@@ -683,20 +692,12 @@ const CircularGallery = ({
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const computedStyle = getComputedStyle(containerRef.current);
-    const computedColor = computedStyle.color || "#F2F2F2";
-    const computedFontWeight = computedStyle.fontWeight || "bold";
-    const computedFontSize = computedStyle.fontSize || "24px";
-    const computedFontFamily = computedStyle.fontFamily;
-
-    const computedFont = `${computedFontWeight} ${computedFontSize} ${computedFontFamily}`;
-
     const app = new App(containerRef.current, {
       items,
       bend,
-      textColor: computedColor,
+      textColor: "#F2F2F2",
       borderRadius,
-      font: computedFont,
+      font: "bold 48px system-ui, sans-serif",
       scrollSpeed,
       scrollEase,
     });
@@ -711,7 +712,7 @@ const CircularGallery = ({
       ref={containerRef}
       className={cn(
         "w-full h-full overflow-hidden cursor-grab active:cursor-grabbing",
-        "text-[#F2F2F2] font-bold text-[24px]",
+        "text-[#F2F2F2] font-bold text-[32px]",
         fontClassName,
         className,
       )}
