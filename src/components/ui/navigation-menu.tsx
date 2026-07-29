@@ -34,7 +34,7 @@ const containerVariants = {
   collapsed: {
     y: 0,
     opacity: 1,
-    width: "3.2rem",
+    width: "3.5rem",
     transition: {
       type: "spring",
       damping: 20,
@@ -102,7 +102,7 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-4 flex justify-center">
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -111,24 +111,24 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/30 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-12 px-2",
+          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/35 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-14 px-3 sm:px-6 min-w-0",
           !isExpanded && "cursor-pointer justify-center"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex items-center font-bold pl-3 pr-2"
+          className="flex-shrink-0 flex items-center font-bold pr-4 sm:pr-6 border-r border-[#95AFBF]/20 my-2"
         >
           <img
             src="/images/logo.jpg"
             alt="Indo German Wire Screen Co."
-            className="h-8 w-auto object-contain rounded-md bg-white/95 p-0.5 border border-[#95AFBF]/30"
+            className="h-9 w-auto object-contain rounded-md bg-white/95 p-0.5 border border-[#95AFBF]/30 shadow-sm"
           />
         </motion.div>
 
         <motion.div
           className={cn(
-            "flex items-center gap-1 sm:gap-3 pr-3 overflow-x-auto no-scrollbar",
+            "flex items-center gap-2 sm:gap-6 pl-3 sm:pl-6 pr-2 overflow-x-auto no-scrollbar",
             !isExpanded && "pointer-events-none"
           )}
         >
@@ -138,7 +138,7 @@ export function AnimatedNavFramer() {
               href={item.href}
               variants={itemVariants}
               onClick={(e) => e.stopPropagation()}
-              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 py-1 whitespace-nowrap"
+              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 sm:px-3 py-1.5 whitespace-nowrap rounded-full hover:bg-[#073A59]/60"
             >
               {item.name}
             </motion.a>
