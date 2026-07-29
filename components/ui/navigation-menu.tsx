@@ -20,7 +20,8 @@ const containerVariants = {
   expanded: {
     y: 0,
     opacity: 1,
-    width: "auto",
+    width: "100%",
+    borderRadius: "0px",
     transition: {
       y: { type: "spring", damping: 18, stiffness: 250 },
       opacity: { duration: 0.3 },
@@ -35,6 +36,7 @@ const containerVariants = {
     y: 0,
     opacity: 1,
     width: "3.5rem",
+    borderRadius: "9999px",
     transition: {
       type: "spring",
       damping: 20,
@@ -102,7 +104,7 @@ export function AnimatedNavFramer() {
   };
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-4 flex justify-center">
+    <div className={cn("fixed top-0 left-0 right-0 z-50 w-full flex", !isExpanded && "justify-center pt-6")}>
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
@@ -111,24 +113,24 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-[#95AFBF]/35 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-md h-14 px-3 sm:px-6 min-w-0",
-          !isExpanded && "cursor-pointer justify-center"
+          "flex items-center overflow-hidden border-b border-[#95AFBF]/25 bg-[#033159]/90 text-[#F2F2F2] shadow-2xl backdrop-blur-lg h-16 px-4 sm:px-12",
+          !isExpanded ? "cursor-pointer justify-center h-14 border rounded-full px-2" : "justify-between"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex items-center font-bold pr-4 sm:pr-6 border-r border-[#95AFBF]/20 my-2"
+          className="flex-shrink-0 flex items-center font-bold"
         >
           <img
             src="/images/logo.jpg"
             alt="Indo German Wire Screen Co."
-            className="h-9 w-auto object-contain rounded-md bg-white/95 p-0.5 border border-[#95AFBF]/30 shadow-sm"
+            className="h-10 w-auto object-contain rounded-md bg-white/95 p-0.5 border border-[#95AFBF]/30 shadow-sm"
           />
         </motion.div>
 
         <motion.div
           className={cn(
-            "flex items-center gap-2 sm:gap-6 pl-3 sm:pl-6 pr-2 overflow-x-auto no-scrollbar",
+            "flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar",
             !isExpanded && "pointer-events-none"
           )}
         >
@@ -138,7 +140,7 @@ export function AnimatedNavFramer() {
               href={item.href}
               variants={itemVariants}
               onClick={(e) => e.stopPropagation()}
-              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-2 sm:px-3 py-1.5 whitespace-nowrap rounded-full hover:bg-[#073A59]/60"
+              className="text-xs sm:text-sm font-semibold text-[#95AFBF] hover:text-[#F2F2F2] transition-colors px-3 py-1.5 whitespace-nowrap rounded-full hover:bg-[#073A59]/60"
             >
               {item.name}
             </motion.a>
