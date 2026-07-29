@@ -110,19 +110,7 @@ export default function Default() {
       </div>
 
       {/* Product Showcase Section using Circular Gallery */}
-      <section id="products" className="relative py-16 px-6 max-w-7xl mx-auto text-center z-10">
-        <div className="mb-8">
-          <span className="text-xs font-bold tracking-widest text-[#95AFBF] uppercase">
-            3D Interactive Showcase
-          </span>
-          <h2 className="text-3xl font-extrabold text-[#F2F2F2] sm:text-4xl mt-2">
-            Explore Our Screening Products
-          </h2>
-          <p className="text-sm text-[#95AFBF] mt-2 max-w-lg mx-auto">
-            Drag or scroll horizontally to inspect our industrial mesh and custom sieve manufacturing line.
-          </p>
-        </div>
-
+      <section id="products" className="relative py-8 px-6 max-w-7xl mx-auto text-center z-10">
         <div className="relative h-[550px] w-full rounded-2xl border border-[#95AFBF]/20 bg-[#033159]/20 backdrop-blur-sm overflow-hidden shadow-2xl">
           <CircularGallery
             items={productItems}
