@@ -29,6 +29,33 @@ const productItems: GalleryItem[] = [
   },
 ];
 
+const customProducts: GalleryItem[] = [
+  {
+    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=800&q=80",
+    text: "Special Alloy Mesh",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=80",
+    text: "Test Sieves ASTM",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+    text: "Conveyor Mesh Belts",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
+    text: "Filter Discs & Packs",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&q=80",
+    text: "Expanded Metals",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80",
+    text: "Crimped Wire Mesh",
+  },
+];
+
 export default function Default() {
   return (
     <KineticGrid globalColor="default">
@@ -109,12 +136,24 @@ export default function Default() {
         </div>
       </div>
 
-      {/* Full-width Product Showcase Section with Minimal Vertical Spacing */}
-      <section id="products" className="relative pt-0 pb-6 w-full z-10">
-        <div className="relative h-[480px] sm:h-[560px] w-full overflow-hidden">
+      {/* First CircularGallery Instance */}
+      <section id="products" className="relative pt-2 pb-0 w-full z-10">
+        <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
           <CircularGallery
             items={productItems}
             bend={3}
+            borderRadius={0.05}
+            scrollEase={0.03}
+          />
+        </div>
+      </section>
+
+      {/* Second CircularGallery Instance (Copy Below) */}
+      <section id="products-secondary" className="relative pt-0 pb-8 w-full z-10">
+        <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
+          <CircularGallery
+            items={customProducts}
+            bend={-3}
             borderRadius={0.05}
             scrollEase={0.03}
           />
