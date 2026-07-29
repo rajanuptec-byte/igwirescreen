@@ -1,6 +1,7 @@
 import KineticGrid from "@/src/components/ui/kinetic-grid";
 import { CircularGallery, type GalleryItem } from "@/src/components/ui/circular-gallery-2";
 import { AnimatedNavFramer } from "@/src/components/ui/navigation-menu";
+import AboutSection1 from "@/src/components/ui/about-section-1";
 import { ArrowRight, ShieldCheck, Search } from "lucide-react";
 
 // Local wire mesh product images to prevent WebGL cross-origin (CORS) image blocking
@@ -45,7 +46,7 @@ export default function Default() {
       {/* Floating Animated Navigation Menu */}
       <AnimatedNavFramer />
 
-      {/* Hero Header Section with Increased Top Spacing Below Header */}
+      {/* Hero Header Section */}
       <div className="flex flex-col items-center justify-center px-6 pt-36 sm:pt-44 pb-4 text-center max-w-5xl mx-auto">
         {/* Sub-badge */}
         <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#95AFBF]/30 bg-[#033159]/40 px-5 py-2 text-xs font-bold tracking-widest text-[#95AFBF] backdrop-blur-md uppercase shadow-lg">
@@ -91,7 +92,7 @@ export default function Default() {
       </div>
 
       {/* CircularGallery displaying local Wire Mesh Product images */}
-      <section id="products" className="relative pt-0 pb-8 w-full z-10">
+      <section id="products" className="relative pt-0 pb-12 w-full z-10">
         <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
           <CircularGallery
             items={wireMeshProducts}
@@ -101,6 +102,9 @@ export default function Default() {
           />
         </div>
       </section>
+
+      {/* Integrated About Section with Vertical Cut Reveal & Timeline Animation */}
+      <AboutSection1 />
     </KineticGrid>
   );
 }
