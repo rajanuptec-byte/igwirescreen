@@ -128,19 +128,6 @@ export default function Default() {
             scrollEase={0.03}
           />
         </div>
-
-        {/* Product Names Row Directly Below Gallery */}
-        <div className="max-w-6xl mx-auto px-6 mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {wireMeshProducts.map((product, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#95AFBF]/25 bg-[#033159]/40 text-xs sm:text-sm font-semibold text-[#F2F2F2] backdrop-blur-md hover:border-[#95AFBF]/60 hover:bg-[#073A59]/70 transition-all shadow-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#95AFBF]"></span>
-              <span>{product.text}</span>
-            </div>
-          ))}
-        </div>
       </section>
     </KineticGrid>
   );
