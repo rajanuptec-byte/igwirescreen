@@ -3,7 +3,6 @@ import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import {
   ShieldCheck,
-  CheckCircle2,
   Calendar,
   Users,
   Globe,
@@ -89,7 +88,7 @@ export default function AboutSection1() {
       className="relative py-24 px-4 sm:px-8 lg:px-12 bg-[#F8FAFC] text-[#090C40] border-t border-[#95AFBF]/30 overflow-hidden"
       ref={heroRef}
     >
-      {/* Subtle Mesh Grid Lines */}
+      {/* Subtle Grid Pattern Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#073a590c_1px,transparent_1px),linear-gradient(to_bottom,#073a590c_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto text-center">
@@ -120,7 +119,7 @@ export default function AboutSection1() {
         </h2>
 
         {/* Centered Detailed Paragraphs */}
-        <div className="max-w-3xl mx-auto space-y-4 mb-12 text-[#334155] text-base sm:text-lg leading-relaxed font-normal">
+        <div className="max-w-3xl mx-auto space-y-4 mb-16 text-[#334155] text-base sm:text-lg leading-relaxed font-normal">
           <p>
             <strong className="text-[#090C40] font-semibold">Indo German Wire Screen Co.</strong> is a trusted manufacturer and supplier of premium quality wire mesh, sifter sieves, vibrating screens, perforated sheets and custom fabricated mesh products. Established in 1996 in Mumbai, India, we have built our reputation on precision manufacturing, consistent quality and reliable service.
           </p>
@@ -129,8 +128,8 @@ export default function AboutSection1() {
           </p>
         </div>
 
-        {/* INLINE 4 KEY PERFORMANCE METRIC CARDS (1 ROW) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+        {/* INLINE STATS ROW - NO CARD BACKGROUND / NO BORDER / NO SHADOW (MATCHES REFERENCE SCREENSHOT) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-16 max-w-5xl mx-auto">
           {stats.map((st, idx) => {
             const StatIcon = st.icon;
             return (
@@ -139,23 +138,18 @@ export default function AboutSection1() {
                 animationNum={idx}
                 customVariants={revealVariants}
                 timelineRef={heroRef}
-                className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-[#95AFBF]/35 shadow-lg hover:shadow-2xl transition-all hover:border-[#033159]/50 group text-center items-center transform hover:-translate-y-1"
+                className="flex flex-col items-center text-center p-2 group"
               >
-                <div className="w-full">
-                  <div className="flex items-center justify-between mb-3 w-full">
-                    <span className="p-2.5 rounded-xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors">
-                      <StatIcon className="h-5 w-5" />
-                    </span>
-                    <CheckCircle2 className="h-4 w-4 text-[#95AFBF]/60 group-hover:text-[#033159] transition-colors" />
-                  </div>
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
-                    {st.number}
-                  </div>
-                  <div className="text-xs font-bold text-[#073A59] mb-2 uppercase tracking-wider">
-                    {st.label}
-                  </div>
+                <div className="p-3.5 rounded-2xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors mb-3">
+                  <StatIcon className="h-7 w-7" />
                 </div>
-                <p className="text-xs text-[#64748B] font-normal leading-relaxed border-t border-slate-100 pt-3 w-full">
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#090C40] tracking-tight mb-1 group-hover:text-[#033159] transition-colors">
+                  {st.number}
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-[#033159] mb-1 uppercase tracking-wider">
+                  {st.label}
+                </div>
+                <p className="text-xs text-[#64748B] font-normal leading-relaxed max-w-[200px]">
                   {st.detail}
                 </p>
               </TimelineContent>
@@ -163,8 +157,8 @@ export default function AboutSection1() {
           })}
         </div>
 
-        {/* Feature Highlights Inline Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        {/* INLINE FEATURES ROW - SEAMLESS MINIMAL DESIGN */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-5xl mx-auto">
           {features.map((feat, idx) => {
             const IconComponent = feat.icon;
             return (
@@ -173,7 +167,7 @@ export default function AboutSection1() {
                 animationNum={idx + 4}
                 customVariants={revealVariants}
                 timelineRef={heroRef}
-                className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-[#95AFBF]/30 shadow-sm hover:shadow-md transition-all hover:border-[#033159]/40 group"
+                className="flex flex-col items-center text-center p-3 group"
               >
                 <div className="p-3 rounded-xl bg-[#033159]/10 text-[#033159] group-hover:bg-[#033159] group-hover:text-white transition-colors mb-3">
                   <IconComponent className="h-6 w-6" />
@@ -181,7 +175,7 @@ export default function AboutSection1() {
                 <h4 className="text-sm font-bold text-[#090C40] mb-1.5 group-hover:text-[#033159] transition-colors">
                   {feat.title}
                 </h4>
-                <p className="text-xs text-[#64748B] leading-relaxed">
+                <p className="text-xs text-[#64748B] leading-relaxed max-w-[220px]">
                   {feat.desc}
                 </p>
               </TimelineContent>
