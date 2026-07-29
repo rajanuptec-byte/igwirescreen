@@ -2,33 +2,6 @@ import KineticGrid from "@/src/components/ui/kinetic-grid";
 import { CircularGallery, type GalleryItem } from "@/src/components/ui/circular-gallery-2";
 import { ArrowRight, PhoneCall, ShieldCheck, Factory, Search } from "lucide-react";
 
-const productItems: GalleryItem[] = [
-  {
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=80",
-    text: "Stainless Steel Mesh",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
-    text: "Sifter Sieves",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
-    text: "Vibrating Screens",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&q=80",
-    text: "Perforated Sheets",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=800&q=80",
-    text: "Industrial Filters",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80",
-    text: "Woven Wire Cloth",
-  },
-];
-
 const customProducts: GalleryItem[] = [
   {
     image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=800&q=80",
@@ -136,19 +109,7 @@ export default function Default() {
         </div>
       </div>
 
-      {/* First CircularGallery Instance */}
-      <section id="products" className="relative pt-2 pb-0 w-full z-10">
-        <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
-          <CircularGallery
-            items={productItems}
-            bend={3}
-            borderRadius={0.05}
-            scrollEase={0.03}
-          />
-        </div>
-      </section>
-
-      {/* Second CircularGallery Instance (Copy Below) */}
+      {/* Second CircularGallery Instance (Kept As Is) */}
       <section id="products-secondary" className="relative pt-0 pb-8 w-full z-10">
         <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
           <CircularGallery
