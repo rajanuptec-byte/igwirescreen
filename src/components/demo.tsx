@@ -2,38 +2,38 @@ import KineticGrid from "@/src/components/ui/kinetic-grid";
 import { CircularGallery, type GalleryItem } from "@/src/components/ui/circular-gallery-2";
 import { ArrowRight, PhoneCall, ShieldCheck, Factory, Search } from "lucide-react";
 
-// Real product items extracted from https://igwirescreen.com/new-home/ (Types of Wire Mesh We Manufacture)
+// Local wire mesh product images to prevent WebGL cross-origin (CORS) image blocking
 const wireMeshProducts: GalleryItem[] = [
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/Woven-wire-mesh-1.jpg",
+    image: "/images/products/woven-wire-mesh.jpg",
     text: "Woven Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/stainless-steel-wire-mesh.jpg",
+    image: "/images/products/ss-wire-mesh.jpg",
     text: "SS Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/welded-wire-mesh.jpg",
+    image: "/images/products/welded-wire-mesh.jpg",
     text: "Welded Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/fine-wire-mesh.jpg",
+    image: "/images/products/fine-wire-mesh.jpg",
     text: "Fine & Micron Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/crimped-wire-mesh.jpg",
+    image: "/images/products/crimped-wire-mesh.jpg",
     text: "Crimped Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/circular-wire-mesh.jpg",
+    image: "/images/products/circular-wire-mesh.jpg",
     text: "Circular Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/brass-wire-mesh.jpg",
+    image: "/images/products/brass-wire-mesh.jpg",
     text: "Brass Wire Mesh",
   },
   {
-    image: "https://igwirescreen.com/wp-content/uploads/2022/09/hexagonal-wire-mesh.jpg",
+    image: "/images/products/hexagonal-wire-mesh.jpg",
     text: "Hexagonal Wire Mesh",
   },
 ];
@@ -118,7 +118,7 @@ export default function Default() {
         </div>
       </div>
 
-      {/* CircularGallery displaying real Wire Mesh Products from igwirescreen.com */}
+      {/* CircularGallery displaying local Wire Mesh Product images */}
       <section id="products" className="relative pt-0 pb-8 w-full z-10">
         <div className="relative h-[460px] sm:h-[520px] w-full overflow-hidden">
           <CircularGallery
