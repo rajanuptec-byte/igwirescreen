@@ -1,7 +1,7 @@
 "use client";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
-import { ArrowRight, ShieldCheck, Factory, Award } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useRef } from "react";
 
 export default function AboutSection1() {
@@ -51,10 +51,11 @@ export default function AboutSection1() {
       opacity: 0,
     },
   };
+
   return (
     <section
       id="about"
-      className="relative py-24 px-6 bg-[#090C40]/60 backdrop-blur-xl border-t border-[#95AFBF]/20 overflow-hidden"
+      className="relative py-24 px-6 bg-[#F8FAFC] text-[#090C40] border-t border-[#95AFBF]/30 overflow-hidden"
       ref={heroRef}
     >
       <svg className="absolute -top-[999px] -left-[999px] w-0 h-0">
@@ -98,11 +99,12 @@ export default function AboutSection1() {
         </defs>
       </svg>
 
+      {/* Light Radial Background Glow */}
       <TimelineContent
         className="absolute inset-0 z-0"
         style={{
           backgroundImage: `
-        radial-gradient(125% 125% at 50% 90%, #ffffff00 40%, #13131300 100%)
+        radial-gradient(125% 125% at 50% 90%, #ffffff 50%, #e2e8f0 100%)
       `,
           backgroundSize: "100% 100%",
         }}
@@ -110,20 +112,22 @@ export default function AboutSection1() {
         customVariants={revealVariants3}
         timelineRef={heroRef}
       />
+      {/* Light Mesh Grid Lines */}
       <TimelineContent
-        className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#95afbf1a_1px,transparent_1px),linear-gradient(to_bottom,#95afbf1a_1px,transparent_1px)] bg-[size:70px_70px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_100%,#000_70%,transparent_110%)]"
+        className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#073a5912_1px,transparent_1px),linear-gradient(to_bottom,#073a5912_1px,transparent_1px)] bg-[size:70px_70px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_100%,#000_80%,transparent_100%)]"
         animationNum={3}
         customVariants={revealVariants3}
         timelineRef={heroRef}
       />
-      {/* Content */}
+
+      {/* Content Container */}
       <div className="relative z-10 max-w-3xl mx-auto text-center">
-        <div className="text-[#95AFBF] text-xs font-bold tracking-widest uppercase mb-4 flex items-center justify-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-[#95AFBF]" />
+        <div className="text-[#033159] text-xs font-bold tracking-widest uppercase mb-4 inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#033159]/10 border border-[#033159]/20 shadow-sm">
+          <ShieldCheck className="h-4 w-4 text-[#033159]" />
           <span>COMPANY PROFILE & MANUFACTURING EXCELLENCE</span>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F2F2F2] mb-6">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#090C40] mb-6 tracking-tight">
           <VerticalCutReveal
             splitBy="words"
             staggerDuration={0.15}
@@ -134,7 +138,7 @@ export default function AboutSection1() {
               damping: 30,
               delay: 0.1,
             }}
-            containerClassName="text-[#F2F2F2] leading-[120%] text-center justify-center items-center"
+            containerClassName="text-[#090C40] leading-[120%] text-center justify-center items-center font-extrabold"
           >
             {
               "Precision Engineering & Legacy Quality in Industrial Screening"
@@ -147,7 +151,7 @@ export default function AboutSection1() {
           animationNum={0}
           customVariants={revealVariants}
           timelineRef={heroRef}
-          className="text-[#95AFBF] text-center sm:text-lg text-sm mb-8 leading-relaxed font-normal"
+          className="text-[#334155] text-center sm:text-lg text-sm mb-8 leading-relaxed font-normal max-w-2xl mx-auto"
         >
           Indo German Wire Screen Co. is an ISO-aligned pioneer manufacturing high-durability stainless steel wire mesh, sifter sieves, vibrating screens, and perforated sheets. Serving pharmaceutical, food, chemical, and heavy industrial sectors worldwide.
         </TimelineContent>
@@ -158,9 +162,9 @@ export default function AboutSection1() {
           animationNum={1}
           customVariants={revealVariants3}
           timelineRef={heroRef}
-          className="bg-[#95AFBF] hover:bg-[#F2F2F2] shadow-xl border border-[#95AFBF]/40 flex w-fit mx-auto gap-2 hover:gap-4 transition-all duration-300 ease-in-out text-[#090C40] px-6 py-3 rounded-full cursor-pointer font-semibold text-sm"
+          className="bg-[#033159] hover:bg-[#090C40] text-white shadow-xl hover:shadow-[#033159]/30 border border-[#033159]/50 flex w-fit mx-auto gap-2 hover:gap-4 transition-all duration-300 ease-in-out px-6 py-3.5 rounded-full cursor-pointer font-semibold text-sm transform hover:-translate-y-0.5"
         >
-          <span>Explore Our Product Range</span> <ArrowRight className="h-4 w-4" />
+          <span>Explore Our Product Range</span> <ArrowRight className="h-4 w-4 text-white" />
         </TimelineContent>
       </div>
 
@@ -171,7 +175,7 @@ export default function AboutSection1() {
           animationNum={2}
           timelineRef={heroRef}
           customVariants={revealVariants}
-          className="w-full h-full rounded-lg overflow-hidden border border-[#95AFBF]/20 shadow-2xl"
+          className="w-full h-full rounded-2xl overflow-hidden border border-[#95AFBF]/40 shadow-xl bg-white p-1"
           style={{ clipPath: "url(#clip-squiggle)" }}
         >
           <img
@@ -179,7 +183,7 @@ export default function AboutSection1() {
             alt="Stainless Steel Wire Mesh Manufacturing"
             width={128}
             height={160}
-            className="object-cover w-full h-full rotate-3 hover:scale-110 transition-transform duration-500"
+            className="object-cover w-full h-full rotate-3 hover:scale-110 transition-transform duration-500 rounded-xl"
           />
         </TimelineContent>
 
@@ -189,7 +193,7 @@ export default function AboutSection1() {
           animationNum={3}
           timelineRef={heroRef}
           customVariants={revealVariants2}
-          className="w-full h-full rounded-lg overflow-hidden border border-[#95AFBF]/20 shadow-2xl"
+          className="w-full h-full rounded-2xl overflow-hidden border border-[#95AFBF]/40 shadow-xl bg-white p-1"
           style={{ clipPath: "url(#differentone16)" }}
         >
           <img
@@ -197,7 +201,7 @@ export default function AboutSection1() {
             alt="Woven Wire Mesh Sifting"
             width={128}
             height={160}
-            className="object-cover w-full h-full -rotate-3 hover:scale-110 transition-transform duration-500"
+            className="object-cover w-full h-full -rotate-3 hover:scale-110 transition-transform duration-500 rounded-xl"
           />
         </TimelineContent>
 
@@ -207,7 +211,7 @@ export default function AboutSection1() {
           animationNum={4}
           timelineRef={heroRef}
           customVariants={revealVariants2}
-          className="w-full h-full rounded-lg overflow-hidden border border-[#95AFBF]/20 shadow-2xl"
+          className="w-full h-full rounded-2xl overflow-hidden border border-[#95AFBF]/40 shadow-xl bg-white p-1"
           style={{ clipPath: "url(#differentone8)" }}
         >
           <img
@@ -215,7 +219,7 @@ export default function AboutSection1() {
             alt="Fine Micron Mesh Sieve"
             width={128}
             height={160}
-            className="object-cover w-full h-full -rotate-3 hover:scale-110 transition-transform duration-500"
+            className="object-cover w-full h-full -rotate-3 hover:scale-110 transition-transform duration-500 rounded-xl"
           />
         </TimelineContent>
 
@@ -225,7 +229,7 @@ export default function AboutSection1() {
           animationNum={5}
           timelineRef={heroRef}
           customVariants={revealVariants2}
-          className="w-full h-full rounded-lg overflow-hidden border border-[#95AFBF]/20 shadow-2xl"
+          className="w-full h-full rounded-2xl overflow-hidden border border-[#95AFBF]/40 shadow-xl bg-white p-1"
           style={{ clipPath: "url(#clip-rect)" }}
         >
           <img
@@ -233,7 +237,7 @@ export default function AboutSection1() {
             alt="Welded Wire Mesh Sheet"
             width={128}
             height={160}
-            className="object-cover w-full h-full rotate-3 hover:scale-110 transition-transform duration-500"
+            className="object-cover w-full h-full rotate-3 hover:scale-110 transition-transform duration-500 rounded-xl"
           />
         </TimelineContent>
       </div>
